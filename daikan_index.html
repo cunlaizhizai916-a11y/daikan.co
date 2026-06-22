@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>株式会社大乾 ｜ 明治二十四年創業の乾物問屋｜大関印</title>
+<meta name="description" content="株式会社大乾は明治24年(1891年)創業。大阪市中央卸売市場の食品卸売業と、海苔・乾椎茸を製造する『大関印』のメーカー業を営む、百三十余年の乾物問屋です。">
+
+<!-- 出典: 会社情報・沿革・住所・代表者は ozeki-nori.co.jp 実データ。ロゴ・施設写真は実サイト。
+     商品/イメージ写真はUnsplash(商用可)。価格・こだわり文面は仮(要確認)。 -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Shippori+Mincho+B1:wght@500;600;700;800&family=Noto+Sans+JP:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --sumi:#100d08; --ink:#1b1610; --ink-soft:#3a3225;
+  --washi:#f5eedf; --washi-2:#ece1cc; --kinari:#e2d4ba;
+  --gold:#a9844a; --gold-light:#cdaa66; --gold-deep:#876734; --gold-dim:rgba(169,132,74,.28);
+  --shu:#b1402c; --shu-light:#c4523a;
+  --green:#2c3528; --grey:#8a7f67;
+  --line:rgba(169,132,74,.24); --line-light:rgba(245,238,223,.12);
+}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Noto Sans JP',sans-serif; color:var(--ink); line-height:1.95; font-weight:300; letter-spacing:.04em;
+  overflow-x:hidden; -webkit-font-smoothing:antialiased; background:var(--washi);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+.brush{font-family:'Yuji Syuku',serif;font-weight:400;letter-spacing:.08em;}
+.mincho{font-family:'Shippori Mincho B1',serif;}
+.latin{font-family:'Cormorant Garamond',serif;letter-spacing:.18em;}
+a{color:inherit;text-decoration:none;} img{max-width:100%;display:block;}
+::selection{background:var(--gold);color:var(--washi);}
+
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-light));z-index:1200;transition:width .1s linear;}
+
+/* ===== ロゴ ===== */
+.logo-lockup{display:flex;align-items:center;gap:13px;}
+.logo-lockup .seal{height:38px;width:auto;flex:none;border-radius:4px;transition:.5s;display:block;}
+.logo-lockup .word{display:flex;flex-direction:column;line-height:1;}
+.logo-lockup .word .jp{font-family:'Yuji Syuku',serif;font-size:21px;letter-spacing:.16em;color:var(--washi);}
+.logo-lockup .word .en{font-family:'Cormorant Garamond',serif;font-size:9.5px;letter-spacing:.4em;color:var(--gold-light);margin-top:5px;}
+
+/* ===== ヘッダー ===== */
+#header{position:fixed;top:0;left:0;width:100%;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:20px clamp(20px,5vw,64px);transition:.5s ease;}
+#header.scrolled{background:rgba(16,13,8,.94);backdrop-filter:blur(10px);padding:13px clamp(20px,5vw,64px);box-shadow:0 1px 0 var(--line-light);}
+#header.scrolled .logo-lockup .seal{height:32px;}
+.header-right{display:flex;align-items:center;gap:clamp(16px,2.4vw,34px);}
+nav.menu{display:flex;gap:clamp(16px,2.2vw,32px);align-items:center;}
+nav.menu a{font-size:13px;color:var(--washi);letter-spacing:.14em;opacity:.85;transition:.3s;position:relative;}
+nav.menu a::after{content:'';position:absolute;left:0;bottom:-6px;width:0;height:1px;background:var(--gold-light);transition:.35s;}
+nav.menu a:hover{opacity:1;} nav.menu a:hover::after{width:100%;}
+.cart-btn{position:relative;background:none;border:none;cursor:pointer;color:var(--washi);display:flex;align-items:center;gap:7px;font-family:inherit;font-size:12px;letter-spacing:.1em;padding:6px 0;}
+.cart-btn svg{width:21px;height:21px;stroke:var(--washi);}
+.cart-btn .badge{position:absolute;top:-7px;right:-12px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--shu);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;line-height:1;}
+.cart-btn .badge.empty{display:none;}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+.burger span{width:26px;height:1.5px;background:var(--washi);transition:.3s;}
+
+/* ===== HERO ===== */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;color:var(--washi);overflow:hidden;}
+#hero .bg{position:absolute;inset:0;background:url('daikan_assets/hero.jpg') center 30%/cover no-repeat;transform:scale(1.06);filter:saturate(.85) brightness(.62);}
+#hero .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,10,6,.94) 0%,rgba(12,10,6,.74) 42%,rgba(12,10,6,.32) 100%),linear-gradient(0deg,rgba(12,10,6,.7),transparent 40%);}
+#hero .vline{position:absolute;left:clamp(20px,5vw,64px);top:0;bottom:0;width:1px;background:linear-gradient(transparent,var(--gold-dim) 30%,var(--gold-dim) 70%,transparent);z-index:2;}
+#hero .vtext{position:absolute;right:clamp(20px,5vw,70px);top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-family:'Yuji Syuku',serif;font-size:clamp(15px,1.6vw,19px);letter-spacing:.7em;color:rgba(205,170,102,.7);z-index:2;}
+.hero-inner{position:relative;z-index:3;padding:0 clamp(40px,9vw,150px);max-width:1150px;}
+.hero-eyebrow{font-size:12px;letter-spacing:.4em;color:var(--gold-light);margin-bottom:34px;opacity:0;animation:fadeUp 1s .2s forwards;display:flex;align-items:center;gap:14px;}
+.hero-eyebrow::before{content:'';width:40px;height:1px;background:var(--gold);}
+.hero-title{font-size:clamp(48px,9.5vw,128px);line-height:1.04;color:var(--washi);margin-bottom:34px;text-shadow:0 2px 30px rgba(0,0,0,.4);}
+.hero-title span{display:block;opacity:0;animation:fadeUp 1.1s forwards;}
+.hero-title span:nth-child(1){animation-delay:.35s;}
+.hero-title span:nth-child(2){animation-delay:.55s;color:var(--gold-light);}
+.hero-lead{max-width:540px;font-size:clamp(15px,1.5vw,17px);line-height:2.25;color:rgba(245,238,223,.85);opacity:0;animation:fadeUp 1.1s .8s forwards;}
+.hero-scroll{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);writing-mode:vertical-rl;font-family:'Cormorant Garamond',serif;font-size:12px;letter-spacing:.4em;color:var(--gold-light);opacity:.8;z-index:3;}
+.hero-scroll::after{content:'';display:block;width:1px;height:44px;background:linear-gradient(var(--gold-light),transparent);margin:12px auto 0;animation:scrollline 2s infinite;}
+@keyframes scrollline{0%{transform:scaleY(.3);opacity:.3;transform-origin:top;}50%{transform:scaleY(1);opacity:1;}100%{transform:scaleY(.3);opacity:.3;transform-origin:bottom;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+
+/* ===== 信頼バンド ===== */
+.trust{background:var(--sumi);color:var(--washi);display:grid;grid-template-columns:repeat(4,1fr);}
+.trust .t{padding:clamp(34px,4vw,52px) 20px;text-align:center;border-right:1px solid var(--line-light);}
+.trust .t:last-child{border-right:none;}
+.trust .t .n{font-family:'Shippori Mincho B1',serif;font-size:clamp(30px,3.6vw,46px);color:var(--gold-light);line-height:1;}
+.trust .t .n small{font-size:.4em;letter-spacing:.1em;margin-left:5px;color:var(--gold);}
+.trust .t .l{font-size:12px;letter-spacing:.2em;margin-top:14px;color:rgba(245,238,223,.65);}
+
+/* ===== セクション共通 ===== */
+.section{padding:clamp(84px,12vw,168px) clamp(20px,7vw,120px);position:relative;}
+.section.dark{background:linear-gradient(180deg,#14110b,#1d1810);color:var(--washi);}
+.section.kinari{background:var(--washi-2);}
+.sec-head{margin-bottom:clamp(48px,6vw,84px);}
+.sec-head.center{text-align:center;}
+.sec-index{font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:.4em;color:var(--gold);display:flex;align-items:center;gap:14px;margin-bottom:18px;}
+.sec-index::before{content:'';width:34px;height:1px;background:var(--gold);}
+.center .sec-index{justify-content:center;}
+.sec-title{font-size:clamp(31px,5vw,58px);line-height:1.28;}
+.sec-sub{margin-top:18px;font-size:15px;color:var(--ink-soft);max-width:640px;font-weight:300;}
+.dark .sec-sub{color:rgba(245,238,223,.72);}
+.center .sec-sub{margin-left:auto;margin-right:auto;}
+.reveal{opacity:0;transform:translateY(38px);transition:opacity 1.1s cubic-bezier(.16,1,.3,1),transform 1.1s cubic-bezier(.16,1,.3,1);}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* ===== 理念 ===== */
+#philosophy{text-align:center;}
+#philosophy .big{font-size:clamp(27px,4.6vw,54px);line-height:1.95;color:var(--washi);max-width:17em;margin:0 auto;}
+#philosophy .big em{font-style:normal;color:var(--gold-light);}
+#philosophy .note{max-width:660px;margin:50px auto 0;font-size:15px;color:rgba(245,238,223,.72);}
+
+/* ===== 職人バンド ===== */
+.craft{position:relative;min-height:78vh;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--washi);overflow:hidden;}
+.craft .bg{position:absolute;inset:0;background:url('daikan_assets/craft.jpg') center/cover fixed no-repeat;filter:saturate(.8) brightness(.5);}
+.craft .veil{position:absolute;inset:0;background:radial-gradient(circle at center,rgba(12,10,6,.45),rgba(12,10,6,.82));}
+.craft-inner{position:relative;z-index:2;padding:60px 24px;}
+.craft .k{font-family:'Cormorant Garamond',serif;letter-spacing:.4em;color:var(--gold-light);font-size:13px;margin-bottom:26px;}
+.craft .q{font-family:'Yuji Syuku',serif;font-size:clamp(28px,5vw,58px);line-height:1.7;}
+.craft .q em{font-style:normal;color:var(--gold-light);}
+.craft .by{margin-top:30px;font-size:14px;color:rgba(245,238,223,.7);}
+
+/* ===== 沿革（時代の流れ）===== */
+.history-intro{text-align:center;max-width:660px;margin:-12px auto clamp(46px,6vw,72px);}
+.history-intro .eras{font-family:'Yuji Syuku',serif;font-size:clamp(18px,2.4vw,26px);letter-spacing:.3em;color:var(--gold-deep);margin-bottom:18px;}
+.history-intro p{font-size:14.5px;color:var(--ink-soft);}
+.timeline{max-width:780px;margin:0 auto;position:relative;}
+.timeline::before{content:'';position:absolute;left:152px;top:10px;bottom:10px;width:1px;background:linear-gradient(var(--gold-dim),var(--gold) 12%,var(--gold) 88%,var(--gold-dim));}
+.t-row{position:relative;display:grid;grid-template-columns:152px 1fr;gap:52px;padding:clamp(22px,3vw,34px) 0;}
+.t-row .yr{text-align:right;padding-top:2px;}
+.t-row .yr .num{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(34px,4vw,50px);line-height:.9;color:var(--ink);letter-spacing:.02em;}
+.t-row .yr .era{display:block;font-family:'Shippori Mincho B1',serif;font-size:12.5px;color:var(--gold-deep);margin-top:9px;letter-spacing:.14em;}
+.t-row .dot{position:absolute;left:152px;top:14px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--washi-2);border:2px solid var(--gold);z-index:2;}
+.t-row.major .dot{background:var(--shu);border-color:var(--shu);box-shadow:0 0 0 5px rgba(177,64,44,.14);}
+.t-row .ct{padding-top:4px;}
+.t-row .ct h4{font-family:'Shippori Mincho B1',serif;font-size:clamp(18px,2.1vw,22px);font-weight:600;margin-bottom:9px;}
+.t-row.major .ct h4{color:var(--gold-deep);}
+.t-row .ct p{font-size:14.5px;color:var(--ink-soft);}
+
+/* ===== 大関印 こだわり ===== */
+.pride-wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,84px);align-items:center;}
+.pride-img{position:relative;overflow:hidden;border:1px solid var(--line);}
+.pride-img img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:.9s;}
+.pride-img:hover img{transform:scale(1.05);}
+.pride-img .cap{position:absolute;left:18px;bottom:16px;font-family:'Yuji Syuku',serif;font-size:22px;color:#fff;letter-spacing:.2em;text-shadow:0 1px 10px rgba(0,0,0,.7);}
+.pride-lead{font-size:15px;color:var(--ink-soft);margin-bottom:36px;}
+.kinari .pride-lead{color:var(--ink-soft);}
+.pillar{padding:24px 0;border-top:1px solid var(--line);}
+.pillar:last-child{border-bottom:1px solid var(--line);}
+.pillar .row{display:flex;align-items:baseline;gap:16px;}
+.pillar .no{font-family:'Cormorant Garamond',serif;font-size:15px;letter-spacing:.2em;color:var(--gold);flex:none;}
+.pillar h4{font-family:'Shippori Mincho B1',serif;font-size:19px;font-weight:600;}
+.pillar p{font-size:14px;color:var(--ink-soft);margin-top:8px;padding-left:42px;}
+
+/* ===== 拠点 ===== */
+.facilities{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px);}
+.f-card{background:var(--sumi);border:1px solid var(--line);overflow:hidden;transition:.5s;}
+.f-card .ph{aspect-ratio:4/3;overflow:hidden;}
+.f-card .ph img{width:100%;height:100%;object-fit:cover;filter:sepia(.28) saturate(.85) contrast(1.02) brightness(.95);transition:.7s;}
+.f-card:hover .ph img{transform:scale(1.07);filter:sepia(.1) saturate(1) brightness(1);}
+.f-card .body{padding:22px 24px 28px;color:var(--washi);}
+.f-card .body .lbl{font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:.25em;color:var(--gold-light);}
+.f-card .body h4{font-size:19px;font-weight:500;margin:9px 0 9px;}
+.f-card .body p{font-size:13px;color:rgba(245,238,223,.62);}
+
+/* ===== ショップ（EC）===== */
+#shop{background:var(--sumi);color:var(--washi);}
+.shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,30px);}
+.s-card{background:#16120c;border:1px solid var(--line-light);overflow:hidden;display:flex;flex-direction:column;transition:.45s;}
+.s-card:hover{border-color:var(--gold-dim);transform:translateY(-5px);}
+.s-card .img{aspect-ratio:1/1;overflow:hidden;}
+.s-card .img img{width:100%;height:100%;object-fit:cover;transition:.7s;}
+.s-card:hover .img img{transform:scale(1.06);}
+.s-card .body{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1;}
+.s-card .cat{font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:.25em;color:var(--gold-light);}
+.s-card h4{font-size:18px;font-weight:500;margin:8px 0 6px;}
+.s-card .spec{font-size:12.5px;color:rgba(245,238,223,.55);min-height:38px;}
+.s-card .price{font-family:'Shippori Mincho B1',serif;font-size:24px;color:var(--gold-light);margin:12px 0 18px;}
+.s-card .price small{font-size:13px;color:rgba(245,238,223,.6);font-family:'Noto Sans JP';margin-left:4px;}
+.add-btn{margin-top:auto;width:100%;background:transparent;border:1px solid var(--gold);color:var(--gold-light);padding:14px;font-family:'Shippori Mincho B1',serif;font-size:14px;letter-spacing:.2em;cursor:pointer;transition:.4s;}
+.add-btn:hover{background:var(--gold);color:var(--sumi);}
+.add-btn.added{background:var(--green);border-color:var(--green);color:var(--washi);}
+.shop-ext{margin-top:clamp(40px,5vw,64px);text-align:center;border-top:1px solid var(--line-light);padding-top:clamp(36px,4vw,52px);}
+.shop-ext p{font-size:14px;color:rgba(245,238,223,.65);margin-bottom:22px;}
+.ext-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+.ext-links a{border:1px solid var(--gold-dim);padding:13px 28px;font-size:13px;letter-spacing:.15em;color:var(--gold-light);transition:.4s;}
+.ext-links a:hover{background:var(--gold);color:var(--sumi);}
+
+/* ===== カート ドロワー ===== */
+.cart-overlay{position:fixed;inset:0;background:rgba(8,6,3,.6);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:.4s;z-index:1300;}
+.cart-overlay.open{opacity:1;visibility:visible;}
+.cart-drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,92vw);background:#14110b;color:var(--washi);z-index:1400;transform:translateX(100%);transition:transform .45s cubic-bezier(.16,1,.3,1);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.5);}
+.cart-drawer.open{transform:translateX(0);}
+.cart-head{display:flex;align-items:center;justify-content:space-between;padding:26px 28px;border-bottom:1px solid var(--line-light);}
+.cart-head h3{font-family:'Shippori Mincho B1',serif;font-size:20px;letter-spacing:.1em;}
+.cart-close{background:none;border:none;color:var(--washi);font-size:26px;cursor:pointer;line-height:1;opacity:.7;transition:.3s;}
+.cart-close:hover{opacity:1;}
+.cart-items{flex:1;overflow-y:auto;padding:12px 28px;}
+.cart-empty{text-align:center;color:rgba(245,238,223,.5);padding:60px 20px;font-size:14px;}
+.ci{display:grid;grid-template-columns:64px 1fr auto;gap:16px;padding:20px 0;border-bottom:1px solid var(--line-light);align-items:center;}
+.ci img{width:64px;height:64px;object-fit:cover;}
+.ci .nm{font-size:14px;font-weight:400;}
+.ci .pr{font-size:13px;color:var(--gold-light);margin-top:4px;}
+.ci .qty{display:flex;align-items:center;gap:8px;margin-top:8px;}
+.ci .qty button{width:24px;height:24px;border:1px solid var(--line-light);background:none;color:var(--washi);cursor:pointer;font-size:14px;line-height:1;transition:.3s;}
+.ci .qty button:hover{border-color:var(--gold);color:var(--gold-light);}
+.ci .qty span{min-width:22px;text-align:center;font-size:14px;}
+.ci .rm{background:none;border:none;color:rgba(245,238,223,.4);font-size:11px;cursor:pointer;letter-spacing:.1em;transition:.3s;}
+.ci .rm:hover{color:var(--shu-light);}
+.cart-foot{padding:24px 28px 30px;border-top:1px solid var(--line-light);}
+.cart-total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;}
+.cart-total .lbl{font-size:13px;letter-spacing:.1em;color:rgba(245,238,223,.7);}
+.cart-total .val{font-family:'Shippori Mincho B1',serif;font-size:28px;color:var(--gold-light);}
+.cart-note{font-size:11px;color:rgba(245,238,223,.45);margin-bottom:18px;}
+.checkout-btn{width:100%;background:var(--gold);color:var(--sumi);border:none;padding:17px;font-family:'Shippori Mincho B1',serif;font-size:16px;letter-spacing:.2em;cursor:pointer;transition:.4s;}
+.checkout-btn:hover{background:var(--gold-light);letter-spacing:.32em;}
+.checkout-btn:disabled{opacity:.4;cursor:not-allowed;letter-spacing:.2em;}
+
+/* ===== チェックアウト モーダル ===== */
+.modal-overlay{position:fixed;inset:0;background:rgba(8,6,3,.78);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:.4s;z-index:1500;display:flex;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.open{opacity:1;visibility:visible;}
+.modal{background:#16120c;color:var(--washi);width:min(540px,100%);max-height:90vh;overflow-y:auto;border:1px solid var(--gold-dim);padding:clamp(28px,4vw,46px);transform:translateY(20px);transition:.4s;}
+.modal-overlay.open .modal{transform:translateY(0);}
+.modal h3{font-family:'Shippori Mincho B1',serif;font-size:24px;margin-bottom:8px;}
+.modal .lead{font-size:13px;color:rgba(245,238,223,.6);margin-bottom:26px;}
+.modal .summary{border-top:1px solid var(--line-light);border-bottom:1px solid var(--line-light);padding:16px 0;margin-bottom:24px;}
+.modal .summary .row{display:flex;justify-content:space-between;font-size:13.5px;padding:5px 0;color:rgba(245,238,223,.8);}
+.modal .summary .row.tot{font-family:'Shippori Mincho B1',serif;font-size:18px;color:var(--gold-light);margin-top:8px;}
+.modal label{display:block;font-size:12px;letter-spacing:.1em;color:var(--gold-light);margin:14px 0 7px;}
+.modal input,.modal textarea{width:100%;background:rgba(245,238,223,.04);border:1px solid var(--line-light);color:var(--washi);padding:12px 14px;font-family:inherit;font-size:14px;font-weight:300;}
+.modal input:focus,.modal textarea:focus{outline:none;border-color:var(--gold);}
+.pay-row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;}
+.pay-row .chip{flex:1;min-width:120px;text-align:center;border:1px solid var(--line-light);padding:12px;font-size:12px;color:rgba(245,238,223,.7);}
+.modal .pay-note{font-size:11px;color:rgba(245,238,223,.45);margin:18px 0;line-height:1.7;}
+.modal .actions{display:flex;gap:12px;margin-top:8px;}
+.modal .actions button{flex:1;padding:15px;font-family:'Shippori Mincho B1',serif;font-size:15px;letter-spacing:.15em;cursor:pointer;border:none;transition:.4s;}
+.btn-pay{background:var(--gold);color:var(--sumi);}
+.btn-pay:hover{background:var(--gold-light);}
+.btn-cancel{background:transparent;border:1px solid var(--line-light)!important;color:var(--washi);}
+.modal .done{text-align:center;padding:30px 0;}
+.modal .done .mark{font-size:48px;color:var(--gold-light);margin-bottom:16px;}
+
+/* ===== 会社概要 ===== */
+.company{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,90px);align-items:start;}
+.info-table{width:100%;border-collapse:collapse;}
+.info-table th,.info-table td{text-align:left;padding:16px 0;border-bottom:1px solid var(--line);font-weight:300;vertical-align:top;font-size:14.5px;}
+.info-table th{width:28%;color:var(--gold);font-weight:400;letter-spacing:.08em;}
+.greeting{background:var(--washi);border:1px solid var(--line);padding:clamp(28px,4vw,48px);}
+.greeting .ttl{font-size:22px;margin-bottom:24px;}
+.shacho{display:flex;gap:22px;align-items:center;margin-bottom:26px;}
+.shacho .portrait{width:110px;height:136px;flex:none;background:linear-gradient(135deg,#2a2319,#3a3022);border:1px solid var(--gold-dim);display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.shacho .portrait img{width:100%;height:100%;object-fit:cover;}
+.shacho .portrait .ph-note{color:var(--grey);font-size:10.5px;text-align:center;padding:6px;line-height:1.6;}
+.shacho .who .role{font-size:12px;letter-spacing:.2em;color:var(--gold);}
+.shacho .who .name{font-size:26px;margin-top:8px;}
+.greeting p{font-size:14.5px;color:var(--ink-soft);margin-bottom:14px;}
+
+/* ===== アクセス & 問い合わせ ===== */
+.contact-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(36px,5vw,72px);align-items:start;}
+.map-box{aspect-ratio:4/3;width:100%;border:1px solid var(--line-light);filter:grayscale(.32) contrast(.96);}
+.map-box iframe{width:100%;height:100%;border:0;}
+.contact-form label{display:block;font-size:13px;letter-spacing:.1em;color:var(--gold-light);margin:18px 0 8px;}
+.contact-form input,.contact-form textarea{width:100%;background:rgba(245,238,223,.04);border:1px solid var(--line-light);color:var(--washi);padding:14px 16px;font-family:inherit;font-size:15px;font-weight:300;transition:.3s;}
+.contact-form input:focus,.contact-form textarea:focus{outline:none;border-color:var(--gold);}
+.contact-form textarea{min-height:130px;resize:vertical;}
+.submit-btn{margin-top:30px;width:100%;background:var(--gold);color:var(--sumi);border:none;padding:18px;font-family:'Shippori Mincho B1',serif;font-size:16px;letter-spacing:.2em;cursor:pointer;transition:.4s;}
+.submit-btn:hover{background:var(--gold-light);letter-spacing:.34em;}
+.contact-note{font-size:12px;color:rgba(245,238,223,.5);margin-top:14px;}
+
+/* ===== フッター ===== */
+footer{background:#0c0a06;color:var(--washi);padding:clamp(54px,7vw,84px) clamp(20px,7vw,120px) 42px;}
+.foot-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:36px;padding-bottom:42px;border-bottom:1px solid var(--line-light);}
+.foot-nav{display:flex;gap:clamp(24px,4vw,60px);flex-wrap:wrap;}
+.foot-col h5{font-family:'Cormorant Garamond',serif;font-size:12px;letter-spacing:.25em;color:var(--gold);margin-bottom:16px;}
+.foot-col a{display:block;font-size:13.5px;color:rgba(245,238,223,.68);margin-bottom:10px;transition:.3s;}
+.foot-col a:hover{color:var(--gold-light);}
+.copy{padding-top:30px;font-size:12px;letter-spacing:.1em;color:rgba(245,238,223,.4);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+
+@media (max-width:880px){
+  nav.menu{position:fixed;inset:0 0 0 auto;width:76%;max-width:330px;background:rgba(16,13,8,.98);backdrop-filter:blur(10px);flex-direction:column;justify-content:center;align-items:flex-start;padding:0 40px;gap:26px;transform:translateX(100%);transition:.45s;}
+  nav.menu.open{transform:translateX(0);} nav.menu a{font-size:17px;}
+  .burger{display:flex;z-index:1100;}
+  .burger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+  .burger.open span:nth-child(2){opacity:0;}
+  .burger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+  .trust{grid-template-columns:1fr 1fr;}
+  .trust .t:nth-child(2){border-right:none;}
+  .trust .t:nth-child(1),.trust .t:nth-child(2){border-bottom:1px solid var(--line-light);}
+  .facilities,.shop-grid,.company,.contact-wrap,.pride-wrap{grid-template-columns:1fr;}
+  .pride-img{max-width:440px;margin:0 auto;}
+  .craft .bg{background-attachment:scroll;}
+  .timeline::before{left:108px;}
+  .t-row{grid-template-columns:108px 1fr;gap:34px;}
+  .t-row .dot{left:108px;}
+  #hero .vtext{display:none;}
+}
+@media (max-width:560px){
+  .shop-grid{grid-template-columns:1fr 1fr;}
+  .timeline::before{display:none;}
+  .t-row{grid-template-columns:1fr;gap:4px;}
+  .t-row .yr{text-align:left;}
+  .t-row .dot{display:none;}
+}
+@media (max-width:400px){ .shop-grid{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- ===== ヘッダー ===== -->
+<header id="header">
+  <a href="#hero" class="logo-lockup" aria-label="株式会社大乾">
+    <img class="seal" src="daikan_assets/logo_mark.png" alt="大乾ロゴ">
+    <span class="word"><span class="jp">大乾</span><span class="en">DAIKAN ・ SINCE 1891</span></span>
+  </a>
+  <div class="header-right">
+    <nav class="menu" id="menu">
+      <a href="#philosophy">理念</a>
+      <a href="#history">沿革</a>
+      <a href="#pride">大関印</a>
+      <a href="#shop">通信販売</a>
+      <a href="#company">会社概要</a>
+      <a href="#contact">お問い合わせ</a>
+    </nav>
+    <button class="cart-btn" id="cartOpen" aria-label="カートを開く">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.2 12.3a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.2L21.5 7H6"/></svg>
+      <span class="badge empty" id="cartBadge">0</span>
+    </button>
+    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="bg"></div><div class="veil"></div>
+  <div class="vline"></div>
+  <div class="vtext">明治二十四年創業</div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow mincho">大阪市中央卸売市場 ・ 乾物問屋 <span class="latin">/ SINCE 1891</span></div>
+    <h1 class="hero-title brush"><span>百三十年の、</span><span>目利き。</span></h1>
+    <p class="hero-lead">明治二十四年、大阪の地に乾物商として暖簾を掲げて以来。私たちは海苔と乾物を見極め、商い続けてきました。「大関印」に込めた確かさを、次の時代へ。</p>
+  </div>
+  <div class="hero-scroll">SCROLL</div>
+</section>
+
+<!-- ===== 信頼バンド ===== -->
+<div class="trust">
+  <div class="t"><div class="n mincho">1891<small>創業</small></div><div class="l">明治二十四年</div></div>
+  <div class="t"><div class="n mincho">130<small>余年</small></div><div class="l">受け継ぐ目利き</div></div>
+  <div class="t"><div class="n mincho">5<small>時代</small></div><div class="l">明治より現代へ</div></div>
+  <div class="t"><div class="n mincho">3<small>拠点</small></div><div class="l">本社・鶴見・玉名</div></div>
+</div>
+
+<!-- ===== 理念 ===== -->
+<section class="section dark" id="philosophy">
+  <div class="sec-head center reveal"><div class="sec-index latin" style="justify-content:center;">壱 — PHILOSOPHY</div></div>
+  <p class="big brush reveal">古きを守り、<em>時代に応える。</em></p>
+  <p class="note reveal">古くからの歴史と伝統を大事にしつつ、時代の変化に合わせたニーズに対応し、お客様・お取引先様に真に必要とされる企業を志す。これが、明治より受け継いできた大乾の姿勢です。</p>
+</section>
+
+<!-- ===== 職人バンド ===== -->
+<section class="craft">
+  <div class="bg"></div><div class="veil"></div>
+  <div class="craft-inner reveal">
+    <div class="k">THE EYE OF A CONNOISSEUR</div>
+    <p class="q brush">良い品を、<em>正しく。</em></p>
+    <p class="by">産地に足を運び、自らの目と舌で選び抜く。創業以来、変わらぬ仕入れの原則。</p>
+  </div>
+</section>
+
+<!-- ===== 沿革 ===== -->
+<section class="section" id="history">
+  <div class="sec-head center reveal"><div class="sec-index latin" style="justify-content:center;">弐 — OUR HISTORY</div><h2 class="sec-title brush">百三十余年の歩み</h2></div>
+  <div class="history-intro reveal">
+    <div class="eras">明治 ・ 大正 ・ 昭和 ・ 平成 ・ 令和</div>
+    <p>五つの時代を、乾物とともに。一軒の仕入れ店から、大阪の食を支える問屋へ。大乾の歩みは、そのまま近代日本の食卓の歴史でもあります。</p>
+  </div>
+  <div class="timeline">
+    <div class="t-row major reveal"><div class="yr"><div class="num">1891</div><span class="era">明治二十四年</span></div><div class="dot"></div><div class="ct"><h4>創業</h4><p>名古屋の乾物商・森川商店の番頭であった加藤徳次郎が、大阪・靭に仕入れ店を開いたのが始まり。</p></div></div>
+    <div class="t-row reveal"><div class="yr"><div class="num">1903</div><span class="era">明治三十六年</span></div><div class="dot"></div><div class="ct"><h4>加藤徳次郎商店として独立</h4><p>北区天満橋に移転。貿易業務等を行い、事業を大きく発展させる。</p></div></div>
+    <div class="t-row major reveal"><div class="yr"><div class="num">1931</div><span class="era">昭和六年</span></div><div class="dot"></div><div class="ct"><h4>大阪市中央卸売市場へ入場</h4><p>市場開設と同時に「大阪乾物株式会社」として入場。食料品供給という大きな役割を担う。</p></div></div>
+    <div class="t-row reveal"><div class="yr"><div class="num">1933</div><span class="era">昭和八年</span></div><div class="dot"></div><div class="ct"><h4>髙島屋と取引開始</h4><p>百貨店との取引を通じ、商いの基盤をさらに広げる。</p></div></div>
+    <div class="t-row major reveal"><div class="yr"><div class="num">1951</div><span class="era">昭和二十六年</span></div><div class="dot"></div><div class="ct"><h4>株式会社 大乾 設立</h4><p>戦時統制配給会社を経て、現在の株式会社大乾を設立。</p></div></div>
+    <div class="t-row reveal"><div class="yr"><div class="num">2006</div><span class="era">平成十八年</span></div><div class="dot"></div><div class="ct"><h4>玉名工場 開設</h4><p>鶴見工場の売却移転に伴い、熊本県玉名市に新工場を開設。</p></div></div>
+    <div class="t-row major reveal"><div class="yr"><div class="num">2014</div><span class="era">平成二十六年</span></div><div class="dot"></div><div class="ct"><h4>おさすべ昆布本舗を統合</h4><p>大阪で昆布佃煮の老舗・株式会社おさすべ昆布本舗を吸収統合し、新たな一部門とする。</p></div></div>
+  </div>
+</section>
+
+<!-- ===== 大関印 こだわり ===== -->
+<section class="section kinari" id="pride">
+  <div class="sec-head reveal"><div class="sec-index latin">参 — OUR PRIDE</div><h2 class="sec-title brush">「大関印」の、こだわり</h2></div>
+  <div class="pride-wrap">
+    <div class="pride-img reveal"><img src="daikan_assets/nori.jpg" alt="海の恵み・海苔の素材"><span class="cap">大関印</span></div>
+    <div class="reveal">
+      <p class="pride-lead">「大関印」は、大乾が自社工場で仕上げる海苔・乾物のブランドです。百三十余年、市場の最前線で培った目利きを礎に、素材そのものの力を引き出すことだけを考えてきました。<span style="color:var(--gold-deep)">※こだわりの文面は仮です。実際の産地・製法に合わせて調整します。</span></p>
+      <div class="pillar"><div class="row"><span class="no">壱</span><h4 class="mincho">素材 — 産地を、見極める</h4></div><p>有明・瀬戸内をはじめ、その年その年の海を見て、香り高い一番摘みの海苔を厳選。乾椎茸は肉厚の国産どんこにこだわります。</p></div>
+      <div class="pillar"><div class="row"><span class="no">弐</span><h4 class="mincho">製法 — 一貫して、自社で</h4></div><p>仕入れから焼き・味付け・加工までを鶴見・玉名の自社工場で一貫管理。素材の風味を損なわぬよう、余計なものは加えません。</p></div>
+      <div class="pillar"><div class="row"><span class="no">参</span><h4 class="mincho">目利き — 市場の、確かな眼</h4></div><p>中央卸売市場に身を置く問屋だからこそできる、目と舌による選別。創業以来変わらぬ「良い品を、正しく」を貫きます。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 拠点 ===== -->
+<section class="section dark" id="facilities">
+  <div class="sec-head reveal"><div class="sec-index latin">四 — FACILITIES</div><h2 class="sec-title brush" style="color:var(--washi)">三つの拠点</h2></div>
+  <div class="facilities">
+    <div class="f-card reveal"><div class="ph"><img src="daikan_assets/honsha.jpg" alt="本社（大阪市中央卸売市場）"></div><div class="body"><div class="lbl">HEAD OFFICE</div><h4 class="mincho">本社</h4><p>大阪市福島区野田　大阪市中央卸売市場内</p></div></div>
+    <div class="f-card reveal"><div class="ph"><img src="daikan_assets/turumi.jpg" alt="鶴見工場"></div><div class="body"><div class="lbl">FACTORY 01</div><h4 class="mincho">鶴見工場</h4><p>大阪市鶴見区放出東　海苔・乾物の加工拠点</p></div></div>
+    <div class="f-card reveal"><div class="ph"><img src="daikan_assets/tamana.jpg" alt="玉名工場"></div><div class="body"><div class="lbl">FACTORY 02</div><h4 class="mincho">玉名工場</h4><p>熊本県玉名市大浜　椎茸等の加工拠点</p></div></div>
+  </div>
+</section>
+
+<!-- ===== 通信販売（EC）===== -->
+<section class="section" id="shop">
+  <div class="sec-head center reveal"><div class="sec-index latin" style="justify-content:center;">五 — ONLINE SHOP</div><h2 class="sec-title brush" style="color:var(--washi)">大関印 通信販売</h2><p class="sec-sub">創業の目利きでお選びした品を、ご家庭へ。気になる品をカートにお入れください。<br>※価格は表示用の仮設定です。</p></div>
+  <div class="shop-grid" id="shopGrid">
+    <div class="s-card reveal"><div class="img"><img src="daikan_assets/shop_ajitsuke6.jpg" alt="味付海苔6束"></div><div class="body"><div class="cat">NORI</div><h4 class="mincho">大関印 味付海苔 6束</h4><div class="spec">12切×5枚 6袋詰</div><div class="price mincho">¥1,080<small>税込</small></div><button class="add-btn" data-id="ajitsuke6" data-name="大関印 味付海苔 6束" data-price="1080" data-img="daikan_assets/shop_ajitsuke6.jpg">カートに入れる</button></div></div>
+    <div class="s-card reveal"><div class="img"><img src="daikan_assets/shop_ajitsuke12.jpg" alt="味付海苔12束"></div><div class="body"><div class="cat">NORI</div><h4 class="mincho">大関印 味付海苔 12束</h4><div class="spec">12切×5枚 12袋詰</div><div class="price mincho">¥2,052<small>税込</small></div><button class="add-btn" data-id="ajitsuke12" data-name="大関印 味付海苔 12束" data-price="2052" data-img="daikan_assets/shop_ajitsuke12.jpg">カートに入れる</button></div></div>
+    <div class="s-card reveal"><div class="img"><img src="daikan_assets/shop_yaki.jpg" alt="焼海苔"></div><div class="body"><div class="cat">NORI</div><h4 class="mincho">大関印 焼海苔 全形10枚</h4><div class="spec">有明産 一番摘み</div><div class="price mincho">¥1,296<small>税込</small></div><button class="add-btn" data-id="yaki10" data-name="大関印 焼海苔 全形10枚" data-price="1296" data-img="daikan_assets/shop_yaki.jpg">カートに入れる</button></div></div>
+    <div class="s-card reveal"><div class="img"><img src="daikan_assets/shiitake.jpg" alt="乾椎茸"></div><div class="body"><div class="cat">DRIED</div><h4 class="mincho">国産 乾椎茸 100g</h4><div class="spec">肉厚どんこ・自社加工</div><div class="price mincho">¥1,944<small>税込</small></div><button class="add-btn" data-id="shiitake100" data-name="国産 乾椎茸 100g" data-price="1944" data-img="daikan_assets/shiitake.jpg">カートに入れる</button></div></div>
+    <div class="s-card reveal"><div class="img"><img src="daikan_assets/washoku.jpg" alt="昆布佃煮"></div><div class="body"><div class="cat">TSUKUDANI</div><h4 class="mincho">おさすべ 昆布佃煮</h4><div class="spec">創業の老舗の味・150g</div><div class="price mincho">¥864<small>税込</small></div><button class="add-btn" data-id="osasube" data-name="おさすべ 昆布佃煮" data-price="864" data-img="daikan_assets/washoku.jpg">カートに入れる</button></div></div>
+    <div class="s-card reveal"><div class="img"><img src="daikan_assets/shop_kanon.jpg" alt="海苔ロールケーキ 海音"></div><div class="body"><div class="cat">SWEETS</div><h4 class="mincho">海苔屋のロールケーキ「海音」</h4><div class="spec">海苔香る限定スイーツ</div><div class="price mincho">¥1,728<small>税込</small></div><button class="add-btn" data-id="kanon" data-name="海苔屋のロールケーキ 海音" data-price="1728" data-img="daikan_assets/shop_kanon.jpg">カートに入れる</button></div></div>
+  </div>
+  <div class="shop-ext reveal">
+    <p>各種モール・外部カートでもお求めいただけます（連携先）</p>
+    <div class="ext-links">
+      <a href="#" onclick="return false;">BASE ストア</a>
+      <a href="#" onclick="return false;">楽天市場</a>
+      <a href="#" onclick="return false;">Yahoo!ショッピング</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 会社概要 ===== -->
+<section class="section kinari" id="company">
+  <div class="sec-head reveal"><div class="sec-index latin">六 — COMPANY</div><h2 class="sec-title brush">会社概要</h2></div>
+  <div class="company">
+    <table class="info-table reveal">
+      <tr><th>商号</th><td>株式会社 大乾</td></tr>
+      <tr><th>創業</th><td>明治二十四年（1891年）</td></tr>
+      <tr><th>設立</th><td>昭和二十六年（1951年）</td></tr>
+      <tr><th>代表者</th><td>代表取締役社長　村瀬 忠久</td></tr>
+      <tr><th>資本金</th><td>6,000万円</td></tr>
+      <tr><th>業種</th><td>加工食品卸売及び味付海苔製造・乾椎茸加工<br>（大阪市中央卸売市場 加工食料品部 乾物卸売業者）</td></tr>
+      <tr><th>本社</th><td>大阪市福島区野田1丁目1番86号　大阪市中央卸売市場内<br>TEL 06-6469-6980</td></tr>
+      <tr><th>鶴見工場</th><td>大阪市鶴見区放出東2丁目22番27号　TEL 06-6962-7557</td></tr>
+      <tr><th>玉名工場</th><td>熊本県玉名市大浜723　TEL 0968-76-1333</td></tr>
+    </table>
+    <div class="greeting reveal">
+      <h3 class="ttl mincho">ごあいさつ</h3>
+      <div class="shacho">
+        <div class="portrait">
+          <img src="daikan_assets/shacho.jpg" alt="代表取締役社長 村瀬忠久" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="ph-note" style="display:none;">社長写真<br>（daikan_assets/<br>shacho.jpg）</div>
+        </div>
+        <div class="who"><div class="role mincho">代表取締役社長</div><div class="name brush">村瀬 忠久</div></div>
+      </div>
+      <p>平素より格別のお引き立てを賜り、厚く御礼申し上げます。</p>
+      <p>当社は明治二十四年の創業以来、大阪市中央卸売市場に身を置き、海苔と乾物を商う問屋として、百三十余年にわたり食料品の供給という役割を担ってまいりました。古くからの歴史と伝統を大事にしつつ、時代の変化に合わせたニーズに対応してまいります。</p>
+      <p>お客様・お取引先様に真に必要とされる企業を志し、これからも誠実に業務に取り組んでまいります。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== お問い合わせ ===== -->
+<section class="section dark" id="contact">
+  <div class="sec-head reveal"><div class="sec-index latin">七 — CONTACT &amp; ACCESS</div><h2 class="sec-title brush" style="color:var(--washi)">お問い合わせ</h2></div>
+  <div class="contact-wrap">
+    <div class="reveal">
+      <div class="map-box"><iframe src="https://maps.google.com/maps?q=%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8D%B8%E5%A3%B2%E5%B8%82%E5%A0%B4&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="大阪市中央卸売市場 アクセスマップ"></iframe></div>
+      <table class="info-table" style="margin-top:24px;">
+        <tr><th style="color:var(--gold-light)">本社</th><td style="color:rgba(245,238,223,.85)">大阪市福島区野田1丁目1番86号 大阪市中央卸売市場内</td></tr>
+        <tr><th style="color:var(--gold-light)">電話</th><td style="color:rgba(245,238,223,.85)">06-6469-6980</td></tr>
+      </table>
+    </div>
+    <form class="contact-form reveal" onsubmit="return false;">
+      <label>お名前</label><input type="text" placeholder="山田 太郎">
+      <label>メールアドレス</label><input type="email" placeholder="example@daikan.co.jp">
+      <label>お問い合わせ内容</label><textarea placeholder="ご用件をご記入ください"></textarea>
+      <button class="submit-btn">送信する</button>
+      <p class="contact-note">※ 送信機能は仮です。本番ではFormspree等の送信＋スパム対策（reCAPTCHA/honeypot）を組み込みます。</p>
+    </form>
+  </div>
+</section>
+
+<!-- ===== フッター ===== -->
+<footer>
+  <div class="foot-top">
+    <a href="#hero" class="logo-lockup">
+      <img class="seal" src="daikan_assets/logo_mark.png" alt="大乾ロゴ" style="height:42px;">
+      <span class="word"><span class="jp">大乾</span><span class="en">DAIKAN CO., LTD. ・ 1891</span></span>
+    </a>
+    <div class="foot-nav">
+      <div class="foot-col"><h5>ABOUT</h5><a href="#philosophy">理念</a><a href="#history">沿革</a><a href="#pride">大関印</a><a href="#company">会社概要</a></div>
+      <div class="foot-col"><h5>SHOP</h5><a href="#shop">通信販売</a><a href="#shop">海苔（大関印）</a><a href="#shop">乾物</a></div>
+      <div class="foot-col"><h5>CONTACT</h5><a href="#contact">お問い合わせ</a><a href="#facilities">拠点</a></div>
+    </div>
+  </div>
+  <div class="copy"><span class="latin">© 2026 DAIKAN CO., LTD. ALL RIGHTS RESERVED.</span><span>デザイン提案（仮）｜ 村瀬</span></div>
+</footer>
+
+<!-- ===== カート ドロワー ===== -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="ショッピングカート">
+  <div class="cart-head"><h3>カート</h3><button class="cart-close" id="cartClose" aria-label="閉じる">&times;</button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot">
+    <div class="cart-total"><span class="lbl">小計（税込）</span><span class="val mincho" id="cartTotal">¥0</span></div>
+    <p class="cart-note">送料は地域・数量により別途。決済は次の画面でご確認いただけます。</p>
+    <button class="checkout-btn" id="checkoutBtn" disabled>レジへ進む</button>
+  </div>
+</aside>
+
+<!-- ===== チェックアウト モーダル ===== -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="checkoutModal">
+    <div id="checkoutForm">
+      <h3 class="mincho">ご注文手続き</h3>
+      <p class="lead">お届け先をご入力ください。</p>
+      <div class="summary" id="modalSummary"></div>
+      <label>お名前</label><input type="text" id="ckName" placeholder="山田 太郎">
+      <label>メールアドレス</label><input type="email" id="ckEmail" placeholder="example@mail.com">
+      <label>お届け先住所</label><input type="text" id="ckAddr" placeholder="〒000-0000 ○○県○○市…">
+      <div class="pay-row"><div class="chip">クレジットカード</div><div class="chip">代金引換</div><div class="chip">銀行振込</div></div>
+      <p class="pay-note">※ これはデモ表示です。本番では Stripe / BASE 等の決済サービスに接続し、カード決済・在庫連動・自動メールを行います（この画面が外部決済への接続点になります）。</p>
+      <div class="actions"><button class="btn-cancel" id="ckCancel">戻る</button><button class="btn-pay" id="ckPay">注文を確定する</button></div>
+    </div>
+    <div class="done" id="checkoutDone" style="display:none;">
+      <div class="mark mincho">承</div>
+      <h3 class="mincho">ご注文ありがとうございます</h3>
+      <p class="lead" style="margin-top:14px;">（デモ）ご注文を承りました。本番では確認メールが送信されます。</p>
+      <div class="actions" style="margin-top:24px;"><button class="btn-pay" id="ckCloseDone">閉じる</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const header=document.getElementById('header'),progress=document.getElementById('progress');
+window.addEventListener('scroll',()=>{const h=document.documentElement;progress.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';header.classList.toggle('scrolled',h.scrollTop>60);});
+const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+burger.addEventListener('click',()=>{burger.classList.toggle('open');menu.classList.toggle('open');});
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{burger.classList.remove('open');menu.classList.remove('open');}));
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.14});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ---- ECカート ---- */
+const yen=n=>'¥'+n.toLocaleString('ja-JP');
+let cart=JSON.parse(localStorage.getItem('daikan_cart')||'[]');
+const save=()=>localStorage.setItem('daikan_cart',JSON.stringify(cart));
+const badge=document.getElementById('cartBadge'),itemsEl=document.getElementById('cartItems'),totalEl=document.getElementById('cartTotal'),checkoutBtn=document.getElementById('checkoutBtn');
+function addToCart(p){const f=cart.find(i=>i.id===p.id);if(f)f.qty++;else cart.push({...p,qty:1});save();render();openCart();}
+function changeQty(id,d){const f=cart.find(i=>i.id===id);if(!f)return;f.qty+=d;if(f.qty<=0)cart=cart.filter(i=>i.id!==id);save();render();}
+function removeItem(id){cart=cart.filter(i=>i.id!==id);save();render();}
+function total(){return cart.reduce((s,i)=>s+i.price*i.qty,0);}
+function count(){return cart.reduce((s,i)=>s+i.qty,0);}
+function render(){
+  const c=count();badge.textContent=c;badge.classList.toggle('empty',c===0);
+  totalEl.textContent=yen(total());checkoutBtn.disabled=c===0;
+  if(!cart.length){itemsEl.innerHTML='<div class="cart-empty">カートは空です。<br>気になる品をお選びください。</div>';return;}
+  itemsEl.innerHTML=cart.map(i=>`<div class="ci"><img src="${i.img}" alt="${i.name}"><div><div class="nm">${i.name}</div><div class="pr">${yen(i.price)}</div><div class="qty"><button onclick="changeQty('${i.id}',-1)">−</button><span>${i.qty}</span><button onclick="changeQty('${i.id}',1)">＋</button></div></div><button class="rm" onclick="removeItem('${i.id}')">削除</button></div>`).join('');
+}
+document.getElementById('shopGrid').addEventListener('click',e=>{
+  const b=e.target.closest('.add-btn');if(!b)return;
+  addToCart({id:b.dataset.id,name:b.dataset.name,price:+b.dataset.price,img:b.dataset.img});
+  b.textContent='追加しました';b.classList.add('added');
+  setTimeout(()=>{b.textContent='カートに入れる';b.classList.remove('added');},1200);
+});
+const overlay=document.getElementById('cartOverlay'),drawer=document.getElementById('cartDrawer');
+function openCart(){overlay.classList.add('open');drawer.classList.add('open');}
+function closeCart(){overlay.classList.remove('open');drawer.classList.remove('open');}
+document.getElementById('cartOpen').addEventListener('click',openCart);
+document.getElementById('cartClose').addEventListener('click',closeCart);
+overlay.addEventListener('click',closeCart);
+const modalOverlay=document.getElementById('modalOverlay'),modalSummary=document.getElementById('modalSummary');
+const ckForm=document.getElementById('checkoutForm'),ckDone=document.getElementById('checkoutDone');
+checkoutBtn.addEventListener('click',()=>{
+  if(!cart.length)return;
+  modalSummary.innerHTML=cart.map(i=>`<div class="row"><span>${i.name} ×${i.qty}</span><span>${yen(i.price*i.qty)}</span></div>`).join('')+`<div class="row tot"><span>合計（税込）</span><span>${yen(total())}</span></div>`;
+  ckForm.style.display='block';ckDone.style.display='none';modalOverlay.classList.add('open');closeCart();
+});
+function closeModal(){modalOverlay.classList.remove('open');}
+document.getElementById('ckCancel').addEventListener('click',closeModal);
+modalOverlay.addEventListener('click',e=>{if(e.target===modalOverlay)closeModal();});
+document.getElementById('ckPay').addEventListener('click',()=>{ckForm.style.display='none';ckDone.style.display='block';cart=[];save();render();});
+document.getElementById('ckCloseDone').addEventListener('click',closeModal);
+render();
+</script>
+</body>
+</html>
